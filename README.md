@@ -73,11 +73,21 @@ Config file location: `$FORGEJO_GITHUB_SYNC_CONFIG`, else
 
 ## Make the squares actually show
 
-1. **Verify** `author_email` on GitHub (*Settings → Emails*) — commits authored by
-   an unverified address never count.
+1. **Use an `author_email` GitHub will count.** A commit only lands on the graph if
+   its author email is tied to your account. Two options:
+   - **Recommended — your GitHub noreply address.** It *always* counts, no
+     verification step, and keeps your real email off the commits. Find it at
+     *Settings → Emails → "Keep my email addresses private"*; it looks like
+     `1234567+yourname@users.noreply.github.com` (the numeric id is
+     `gh api user -q .id`). This is the bulletproof choice.
+   - Or a **verified** email from *Settings → Emails*. ⚠️ If the address isn't
+     verified on the account, commits silently **don't count** — the single most
+     common reason this tool "does nothing." (Check with the GraphQL
+     `contributionsCollection` query, or just prefer noreply.)
 2. If the target repo is **private**, enable *Settings → Profile →* **"Include
    private contributions on my profile."** Others see the green (anonymized), not
-   the repo. (Public target repo: no toggle needed.)
+   the repo. (Public target repo: no toggle needed. Note: your *own* profile view
+   shows private contributions regardless of this toggle — handy for verifying.)
 
 ## Running it on a schedule
 

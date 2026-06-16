@@ -47,7 +47,9 @@ DEFAULT_CONFIG = {
     "keychain_service": "forgejo.example.com",  # macOS Keychain item name
     "github_repo": "your-github-username/forgejo-activity",
     "author_name": "Your Name",
-    "author_email": "you@example.com",  # MUST be a verified email on the GitHub account
+    # MUST be tied to your GitHub account or commits won't count. Best choice:
+    # your noreply address ('<id>+<login>@users.noreply.github.com') — always counts.
+    "author_email": "you@example.com",
     "timezone": "UTC",  # match your GitHub graph timezone
     "branch": "main",
     "repo_dir": str(Path.home() / ".cache" / "forgejo-github-sync" / "repo"),
