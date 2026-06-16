@@ -1,0 +1,18 @@
+{
+  "forgejo_base": "https://forgejo.example.com",
+  "forgejo_user": "your-forgejo-username",
+  "keychain_service": "forgejo.example.com",
+  "github_repo": "your-github-username/forgejo-activity",
+  "author_name": "Your Name",
+  "author_email": "you@example.com",
+  "timezone": "America/New_York",
+  "branch": "main",
+  "commit_hour": 12,
+
+  "_comment_auth": "Forgejo token precedence: $FORGEJO_TOKEN env > forgejo_token_file > macOS Keychain (service = keychain_service). Set ONE.",
+  "forgejo_token_file": null,
+
+  "_comment_push": "Leave github_remote/git_ssh_command null to push over HTTPS via gh's credential helper. On a headless host without gh, set an SSH remote + a scoped deploy key instead (see README).",
+  "github_remote": null,
+  "git_ssh_command": null
+}

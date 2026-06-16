@@ -1,0 +1,11 @@
+# Local config & secrets (never commit)
+config.json
+*.token
+.forgejo_token
+deploy_key
+deploy_key.pub
+
+# Generated heartbeat repo / caches
+repo/
+__pycache__/
+*.pyc
