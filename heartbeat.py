@@ -139,6 +139,10 @@ def build_repo(cfg: dict, days: dict, tz: ZoneInfo) -> Path:
     run_git(repo, "init", "-q", "-b", cfg["branch"])
     run_git(repo, "config", "user.name", cfg["author_name"])
     run_git(repo, "config", "user.email", cfg["author_email"])
+    # ~22k commits cross gc.auto (6700 loose objects); a background auto-gc then races
+    # the next commit and git exits 128. The repo is throwaway, so never gc it.
+    run_git(repo, "config", "gc.auto", "0")
+    run_git(repo, "config", "maintenance.auto", "false")
 
     base_env = dict(os.environ)
     total = 0
