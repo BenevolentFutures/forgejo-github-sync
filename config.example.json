@@ -13,6 +13,26 @@
   "_comment_auth": "Forgejo token precedence: $FORGEJO_TOKEN env > forgejo_token_file > macOS Keychain (service = keychain_service). Set ONE.",
   "forgejo_token_file": null,
 
+  "_comment_instances": "Optional: to aggregate multiple Forgejo instances into one GitHub repo, replace the single-instance forgejo_* keys with an `instances` array (see README). When `instances` is set, top-level forgejo_* keys are ignored.",
+  "_example_instances": [
+    {
+      "name": "home",
+      "forgejo_base": "https://git.home.example.com",
+      "forgejo_user": "your-home-username",
+      "token_env": "FORGEJO_TOKEN_HOME",
+      "forgejo_token_file": null,
+      "keychain_service": "git.home.example.com"
+    },
+    {
+      "name": "work",
+      "forgejo_base": "https://git.work.example.com",
+      "forgejo_user": "your-work-username",
+      "token_env": "FORGEJO_TOKEN_WORK",
+      "forgejo_token_file": null,
+      "keychain_service": "git.work.example.com"
+    }
+  ],
+
   "_comment_push": "Leave github_remote/git_ssh_command null to push over HTTPS via gh's credential helper. On a headless host without gh, set an SSH remote + a scoped deploy key instead (see README).",
   "github_remote": null,
   "git_ssh_command": null
