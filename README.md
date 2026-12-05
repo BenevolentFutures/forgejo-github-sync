@@ -71,6 +71,45 @@ python3 heartbeat.py --push     # rebuild + force-push for real
 Config file location: `$FORGEJO_GITHUB_SYNC_CONFIG`, else
 `~/.config/forgejo-github-sync/config.json`. See `config.example.json` for every key.
 
+## Multiple Forgejo instances
+
+To aggregate heatmaps from multiple Forgejo/Gitea servers into a single GitHub
+repo, add an `instances` array to your `config.json` (when `instances` is
+present, the top-level `forgejo_base`, `forgejo_user`, `forgejo_token_file`, and
+`keychain_service` keys are ignored):
+
+```json
+{
+  "instances": [
+    {
+      "name": "home",
+      "forgejo_base": "https://git.home.example",
+      "forgejo_user": "alice",
+      "token_env": "FORGEJO_TOKEN_HOME",
+      "forgejo_token_file": "~/.config/forgejo-github-sync/home.token",
+      "keychain_service": "git.home.example"
+    },
+    {
+      "name": "work",
+      "forgejo_base": "https://git.work.example",
+      "forgejo_user": "alice-work",
+      "token_env": "FORGEJO_TOKEN_WORK",
+      "forgejo_token_file": "~/.config/forgejo-github-sync/work.token",
+      "keychain_service": "git.work.example"
+    }
+  ],
+  "github_repo": "your-github-username/forgejo-activity",
+  "author_name": "Your Name",
+  "author_email": "1234567+your-github-username@users.noreply.github.com",
+  "timezone": "UTC",
+  "branch": "main",
+  "commit_hour": 12
+}
+```
+
+- **Per-instance token precedence:** `token_env` env var > `forgejo_token_file` > macOS Keychain (`keychain_service`, defaulting to the instance hostname). When multiple instances are configured, `$FORGEJO_TOKEN` is **not** shared automatically — specify `token_env`, `forgejo_token_file`, or `keychain_service` per instance.
+- **Fail-fast by default:** because `--push` rebuilds and force-pushes the repo, if any instance fails to fetch, the run aborts instead of overwriting GitHub with partial data. Pass `--allow-partial` if you explicitly want to continue without failed instances.
+
 ## Make the squares actually show
 
 1. **Use an `author_email` GitHub will count.** A commit only lands on the graph if
